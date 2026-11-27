@@ -35,49 +35,11 @@ nosqllab/
 
 ## 4. Configuração do ambiente
 
-### Pré-requisitos
-
-- Python instalado.
-- Conta no MongoDB Atlas.
-- Acesso à internet para conectar ao banco de dados.
-
-### Criar o ambiente virtual
-
-Na pasta principal do projeto, execute:
+Instale as dependências do projeto:
 
 ```bash
-python -m venv .venv
+pip install -r requirements.txt
 ```
-
-Ative o ambiente virtual conforme seu sistema operacional.
-
-**Windows (PowerShell):**
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-**Windows (CMD):**
-
-```cmd
-.venv\Scripts\activate.bat
-```
-
-**Linux ou macOS:**
-
-```bash
-source .venv/bin/activate
-```
-
-### Instalar as dependências
-
-Com o ambiente virtual ativado, execute:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-Esse comando instala todas as bibliotecas necessárias para executar o projeto.
 
 ### Configuração da conexão
 
@@ -101,9 +63,22 @@ Substitua `sua_string_de_conexao` pela URI fornecida pelo MongoDB Atlas, utiliza
 
 O arquivo `.env` contém informações privadas e não deve ser enviado ao GitHub. Já o `example.env` pode ser disponibilizado, pois contém apenas valores de exemplo.
 
+### Configuração do MongoDB Atlas
+
+Para obter a string de conexão:
+
+1. Acesse seu cluster no MongoDB Atlas.
+2. Clique em **Connect**.
+3. Selecione **Drivers**.
+4. Em linguagem, escolha **Python**.
+5. Selecione a biblioteca cliente **PyMongo (Synchronous)**.
+6. Copie a string de conexão fornecida pelo Atlas e utilize-a na variável `MONGO_URI` do arquivo `.env`.
+
+Também é necessário adicionar o IP público atual do computador em **Network Access → IP Access List**, para permitir a conexão com o banco de dados.
+
 ## 5. Como executar
 
-Execute os comandos a partir da raiz do projeto, mantendo o ambiente virtual ativado.
+Execute os comandos a partir da raiz do projeto.
 
 ### Configurar as coleções e validações
 
