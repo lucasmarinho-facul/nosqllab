@@ -35,11 +35,49 @@ nosqllab/
 
 ## 4. Configuração do ambiente
 
-Instale as dependências do projeto:
+### Pré-requisitos
+
+- Python instalado.
+- Conta no MongoDB Atlas.
+- Acesso à internet para conectar ao banco de dados.
+
+### Criar o ambiente virtual
+
+Na pasta principal do projeto, execute:
 
 ```bash
-pip install -r requirements.txt
+python -m venv .venv
 ```
+
+Ative o ambiente virtual conforme seu sistema operacional.
+
+**Windows (PowerShell):**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**Windows (CMD):**
+
+```cmd
+.venv\Scripts\activate.bat
+```
+
+**Linux ou macOS:**
+
+```bash
+source .venv/bin/activate
+```
+
+### Instalar as dependências
+
+Com o ambiente virtual ativado, execute:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Esse comando instala todas as bibliotecas necessárias para executar o projeto.
 
 ### Configuração da conexão
 
@@ -65,7 +103,7 @@ O arquivo `.env` contém informações privadas e não deve ser enviado ao GitHu
 
 ## 5. Como executar
 
-Execute os comandos a partir da raiz do projeto.
+Execute os comandos a partir da raiz do projeto, mantendo o ambiente virtual ativado.
 
 ### Configurar as coleções e validações
 
