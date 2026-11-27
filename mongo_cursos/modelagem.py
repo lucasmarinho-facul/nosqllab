@@ -3,10 +3,6 @@ from pymongo.errors import WriteError
 
 
 def configurar_colecoes(banco):
-    """
-    Cria as coleções necessárias e configura
-    as regras de validação e os índices.
-    """
 
     nomes_colecoes = banco.list_collection_names()
 

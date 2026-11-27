@@ -17,7 +17,6 @@ fake.seed_instance(42)
 
 
 def gerar_cursos():
-    """Gera 30 cursos distribuídos em 5 categorias."""
 
     categorias = [
         "Programação",
@@ -121,7 +120,6 @@ def gerar_cursos():
 
 
 def gerar_alunos():
-    """Gera 10 alunos fictícios utilizando Faker."""
 
     alunos = []
 
@@ -139,7 +137,6 @@ def gerar_alunos():
 
 
 def gerar_matriculas(alunos, cursos):
-    """Gera 30 matrículas sem repetir aluno e curso."""
 
     matriculas = []
     numero = 1
@@ -169,10 +166,7 @@ def gerar_matriculas(alunos, cursos):
 
 
 def inserir_sem_duplicar(colecao, documentos):
-    """
-    Insere somente documentos que ainda não existem.
-    Utiliza o campo _id para identificar registros.
-    """
+
 
     ids_existentes = set(colecao.distinct("_id"))
 
@@ -194,10 +188,6 @@ def inserir_sem_duplicar(colecao, documentos):
 
 
 def recalcular_vagas(banco):
-    """
-    Recalcula as vagas disponíveis considerando
-    todas as matrículas existentes no banco.
-    """
 
     for curso in banco.cursos.find({}, {"_id": 1}):
 
@@ -219,7 +209,6 @@ def recalcular_vagas(banco):
 
 
 def executar_seed():
-    """Executa a carga inicial do banco de dados."""
 
     banco = obter_banco()
 

@@ -6,10 +6,6 @@ from mongo_cursos.conexao import obter_banco
 
 
 def buscar_cursos(categoria=None, preco_max=None, tag=None):
-    """
-    Busca cursos utilizando filtros opcionais.
-    Não retorna a lista de módulos.
-    """
 
     banco = obter_banco()
 
