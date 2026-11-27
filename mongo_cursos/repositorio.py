@@ -33,10 +33,6 @@ def buscar_cursos(categoria=None, preco_max=None, tag=None):
 
 
 def adicionar_modulo(curso_id, modulo):
-    """
-    Adiciona um módulo ao curso utilizando $push.
-    Mantém os módulos ordenados pelo campo ordem.
-    """
 
     banco = obter_banco()
 
@@ -56,10 +52,6 @@ def adicionar_modulo(curso_id, modulo):
 
 
 def matricular_aluno(aluno_id, curso_id):
-    """
-    Matricula um aluno em um curso.
-    Impede matrículas duplicadas e cursos sem vagas.
-    """
 
     banco = obter_banco()
 
@@ -116,10 +108,6 @@ def matricular_aluno(aluno_id, curso_id):
 
 
 def atualizar_progresso(matricula_id, progresso):
-    """
-    Atualiza o progresso utilizando $set.
-    Marca a matrícula como concluída ao chegar a 100%.
-    """
 
     banco = obter_banco()
 
@@ -143,10 +131,6 @@ def atualizar_progresso(matricula_id, progresso):
 
 
 def avaliar_matricula(matricula_id, nota):
-    """
-    Registra uma avaliação de 1 a 5.
-    Somente permite avaliar matrículas concluídas.
-    """
 
     banco = obter_banco()
 
@@ -180,10 +164,6 @@ def avaliar_matricula(matricula_id, nota):
 
 
 def remover_aluno(aluno_id):
-    """
-    Remove um aluno, suas matrículas e devolve
-    as vagas dos cursos correspondentes.
-    """
 
     banco = obter_banco()
 

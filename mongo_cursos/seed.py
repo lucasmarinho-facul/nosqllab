@@ -7,11 +7,9 @@ from mongo_cursos.conexao import obter_banco
 from mongo_cursos.modelagem import configurar_colecoes
 
 
-# Quantidade inicial de vagas por curso
 VAGAS_INICIAIS = 30
 
 
-# Geradores aleatórios com resultados reproduzíveis
 gerador = random.Random(42)
 
 fake = Faker("pt_BR")
@@ -225,7 +223,6 @@ def executar_seed():
 
     banco = obter_banco()
 
-    # Garante que as coleções e os índices existam
     configurar_colecoes(banco)
 
     cursos = gerar_cursos()
@@ -238,7 +235,6 @@ def executar_seed():
     inserir_sem_duplicar(banco.alunos, alunos)
     inserir_sem_duplicar(banco.matriculas, matriculas)
 
-    # Recalcula as vagas com base nas matrículas realmente salvas
     recalcular_vagas(banco)
 
     print("\nQuantidade de documentos no banco:")

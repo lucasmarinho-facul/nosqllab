@@ -10,7 +10,6 @@ def configurar_colecoes(banco):
 
     nomes_colecoes = banco.list_collection_names()
 
-    # Validação da coleção cursos
     validacao_cursos = {
         "$jsonSchema": {
             "bsonType": "object",
@@ -48,7 +47,6 @@ def configurar_colecoes(banco):
         }
     }
 
-    # Cria ou atualiza a coleção cursos
     if "cursos" not in nomes_colecoes:
         banco.create_collection(
             "cursos",
@@ -67,7 +65,6 @@ def configurar_colecoes(banco):
         })
         print("Validação da coleção cursos atualizada.")
 
-    # Cria as demais coleções, caso ainda não existam
     for nome in ["alunos", "matriculas"]:
         if nome not in nomes_colecoes:
             banco.create_collection(nome)
@@ -75,13 +72,11 @@ def configurar_colecoes(banco):
         else:
             print(f"Coleção {nome} já existe.")
 
-    # Impede que dois alunos tenham o mesmo e-mail
     banco.alunos.create_index(
         "email",
         unique=True
     )
 
-    # Impede que um aluno se matricule duas vezes no mesmo curso
     banco.matriculas.create_index(
         [("aluno_id", 1), ("curso_id", 1)],
         unique=True
@@ -91,10 +86,6 @@ def configurar_colecoes(banco):
 
 
 def demonstrar_validacao(banco):
-    """
-    Tenta inserir um curso com preço negativo
-    para demonstrar que a validação funciona.
-    """
 
     curso_invalido = {
         "titulo": "Curso de Teste",
